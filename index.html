@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Prueba técnica · Corazón</title>
+<link rel="manifest" href="./app.webmanifest">
+<link rel="icon" href="./icono.svg">
+<link rel="apple-touch-icon" href="./icono-180.png">
+  <script type="module" crossorigin src="./assets/index-Bk2QOyA5.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-37yb57Zu.css">
+</head>
+<body>
+<header>
+  <h1>Corazón <small>prueba técnica</small></h1>
+  <p id="estado" role="status">Preparando…</p>
+</header>
+<nav aria-label="Vistas">
+  <button id="b-modelo" aria-pressed="true">Modelo 3D</button>
+  <button id="b-corte" aria-pressed="false">Corte real</button>
+  <button id="b-datos" aria-pressed="false">Mediciones</button>
+</nav>
+<main>
+  <section id="v-modelo">
+    <div class="visor"><canvas id="lienzo3d" aria-label="Modelo 3D del corazón. Arrastra para girar."></canvas><p id="pieza" class="rotulo" hidden></p></div>
+    <label>Parte <select id="partes"><option value="">Corazón completo</option></select></label>
+    <p class="nota">Arrastra para girar, pellizca para acercar, toca una parte para aislarla. Nombres sin revisar. El acabado realista todavía no está hecho.</p>
+    <p class="credito">Human Reference Atlas (HuBMAP) · Corazón masculino v1.3 · Kristen Browne; revisión de Shin Lin · CC BY 4.0 · Origen: Visible Human Male, NLM · Modificado: color y nombres en español. <a href="https://purl.humanatlas.io/ref-organ/heart-male/v1.3">purl.humanatlas.io/ref-organ/heart-male/v1.3</a></p>
+  </section>
+  <section id="v-corte" hidden>
+    <div class="visor negro"><canvas id="lienzo2d" aria-label="Corte del escaneo del corazón"></canvas><p id="aviso" class="rotulo">Toca "Cargar centro" para traer el corte</p></div>
+    <label>Corte <input id="z" type="range" min="0" max="529" value="256"> <output id="nz">256</output></label>
+    <div class="fila"><button id="centro">Cargar centro (unos 11 MB)</button><button id="completo">Corte completo (unos 31 MB)</button></div>
+    <figure id="caja-detalle" hidden><canvas id="detalle" aria-label="Detalle a resolución original"></canvas><figcaption id="pie"></figcaption></figure>
+    <p class="nota">Los 128 cortes de un mismo grupo no gastan más datos. Toca un punto del corte para ver ese lugar a resolución original (unos 2 MB). Necesita internet.</p>
+    <p class="credito">Human Organ Atlas Collaboration et al. · Corazón, donante LADAF-2021-17, 19,85 µm · <a href="https://doi.org/10.15151/ESRF-DC-1634390196">doi.org/10.15151/ESRF-DC-1634390196</a> · CC BY 4.0 · Modificado: contraste ajustado</p>
+  </section>
+  <section id="v-datos" hidden>
+    <dl id="medidas"></dl>
+    <button id="medir">Medir fluidez del 3D (2 segundos)</button>
+    <p class="nota">Haz una captura de esta pantalla y mándala para comparar dispositivos.</p>
+  </section>
+</main>
+<footer>Proyecto independiente, sin respaldo de las instituciones citadas. Licencia CC BY 4.0: <a href="https://creativecommons.org/licenses/by/4.0/">creativecommons.org/licenses/by/4.0</a>. Uso educativo, no para diagnóstico. Con gratitud a los donantes.</footer>
+</body>
+</html>
